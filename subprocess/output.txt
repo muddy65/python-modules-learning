@@ -1,0 +1,51 @@
+____    __    ____  _______  __        ______   ______   .___  ___.  _______ 
+\   \  /  \  /   / |   ____||  |      /      | /  __  \  |   \/   | |   ____|
+ \   \/    \/   /  |  |__   |  |     |  ,----'|  |  |  | |  \  /  | |  |__   
+  \            /   |   __|  |  |     |  |     |  |  |  | |  |\/|  | |   __|  
+   \    /\    /    |  |____ |  ----.|  ----.|  --'  | |  |  |  | |  |____ 
+    \__/  \__/     |_______||_______| \______| \______/  |__|  |__| |_______|
+                                                                             
+  __  __           _     _       
+ |  \/  |         | |   | |      
+ | \  / |_   _  __| | __| |_   _ 
+ | |\/| | | | |/ _ |/ _ | | | |
+ | |  | | |_| | (_| | (_| | |_| |
+ |_|  |_|\__,_|\__,_|\__,_|\__, |
+                            __/ |
+                           |___/ 
+
+Profiles on interface Wi-Fi:
+
+Group policy profiles (read only)
+---------------------------------
+    <None>
+
+User profiles
+-------------
+    All User Profile     : TECNO CAMON 50 Pro
+    All User Profile     : Kaila's S24 Ultra
+    All User Profile     : muddy
+    All User Profile     : itel A58
+    All User Profile     : dlink-M920-e61d
+    All User Profile     : Wamuthoni
+    All User Profile     : TP-Link_E5D0
+    All User Profile     : SPADA TECH
+    All User Profile     : Njoroge house router C
+    All User Profile     : Njoroge house router B
+    All User Profile     : Njoroge house router A
+    All User Profile     : NETCOM
+    All User Profile     : Muddy🫣
+    All User Profile     : Muddy
+    All User Profile     : Mathira drive router c
+    All User Profile     : Mathira drive router B
+    All User Profile     : Mama Muthoni 
+    All User Profile     : KONNECT
+    All User Profile     : KIRIA
+    All User Profile     : Galaxy M114b04 2
+    All User Profile     : Galaxy M114b04
+    All User Profile     : DESKTOP-EPPG3CS 8875
+    All User Profile     : @polymath_kaila
+    All User Profile     : 4G-MIFI-9DBF
+    All User Profile     : 4G-MIFI-2BE7 2
+    All User Profile     : 4G-MIFI-2BE7
+
