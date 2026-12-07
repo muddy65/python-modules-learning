@@ -1,8 +1,7 @@
 import os
-
-#os.makedirs("Python_Practice/OS_Module/File_Management")
-path = "Python_Practice/OS_Module/File_Management"
-if os.path.exists(path):
-
-    os.rmdir(path)
-    print("The folder exists and has been deleted")
+for root, dir, files in os.walk("C:/Users/muiru"):
+    for file in files:
+        if file.endswith(".png"):
+            absolute_path = os.path.abspath("file")
+            with open("C:/PythonLearning/os_module/png_files", "a") as f:
+                f.write(f"\n{file}, Location: {absolute_path}")
