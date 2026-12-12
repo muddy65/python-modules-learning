@@ -1,0 +1,12 @@
+services:
+  socket-server:
+    build: .
+    container_name: lab_socket_server
+    ports:
+      - "9009:9009"
+    volumes:
+      - socket_logs:/var/log/lab_socket
+    restart: unless-stopped
+
+volumes:
+  socket_logs:
