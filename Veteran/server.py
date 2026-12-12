@@ -5,7 +5,7 @@ import threading
 from datetime import datetime, timezone
 
 HOST = "0.0.0.0"
-PORT = 9009
+PORT = int(os.environ.get("PORT", "9009"))
 LOG_DIR = os.environ.get("LOG_DIR", "/var/log/lab_socket")
 LOG_FILE = os.path.join(LOG_DIR, "events.jsonl")
 
