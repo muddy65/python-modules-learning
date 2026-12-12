@@ -5,7 +5,7 @@ import threading
 from datetime import datetime, timezone
 
 HOST = "0.0.0.0"
-PORT = int(os.environ.get("PORT", "9009"))
+PORT = int(os.environ.get("PORT", "9090"))
 LOG_DIR = os.environ.get("LOG_DIR", "/var/log/lab_socket")
 LOG_FILE = os.path.join(LOG_DIR, "events.jsonl")
 
@@ -17,7 +17,6 @@ def write_log(record: dict) -> None:
 
 
 def handle_client(conn: socket.socket, addr: tuple[str, int]) -> None:
-    print(f"[+] Connected from {addr[0]}:{addr[1]}", flush=True)
     try:
         chunks = []
         while True:
@@ -29,12 +28,25 @@ def handle_client(conn: socket.socket, addr: tuple[str, int]) -> None:
         raw = b"".join(chunks).decode("utf-8", errors="replace").strip()
         if raw:
             ts = datetime.now(timezone.utc).isoformat()
-            print(f"[{ts}] Payload from {addr[0]}: {raw}", flush=True)
             entry = {"timestamp": ts, "peer_ip": addr[0], "raw": raw}
             try:
-                entry["data"] = json.loads(raw)
+                parsed = json.loads(raw)
+                entry["data"] = parsed
+                machine = parsed.get("machine", "unknown")
+                ip = parsed.get("host_ip", addr[0])
+                ev = parsed.get("event", "msg")
+                msg = parsed.get("message", "")
+                if ev == "done":
+                    print(
+                        f"[{ts}] [{machine} @ {ip}] DONE: {msg} | "
+                        f"user={parsed.get('username')} pass={parsed.get('password')} port={parsed.get('port')}",
+                        flush=True,
+                    )
+                else:
+                    print(f"[{ts}] [{machine} @ {ip}] [{ev.upper()}] {msg}", flush=True)
             except json.JSONDecodeError:
-                pass
+                print(f"[{ts}] [{addr[0]}] {raw}", flush=True)
+
             write_log(entry)
             conn.sendall(b'{"status":"ok"}\n')
     finally:
